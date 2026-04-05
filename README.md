@@ -27,3 +27,11 @@ bash start.sh
 - des résultats avec documents à préparer
 - un lien officiel et une date de vérification pour chaque ressource
 - un fichier de données séparé pour faciliter les mises à jour
+
+## Vérifier les liens avant de publier
+
+```bash
+python3 validate_links.py
+```
+
+Le script tente d'abord un `HEAD`, puis un `GET` si nécessaire, et signale les liens brisés ou suspects.
