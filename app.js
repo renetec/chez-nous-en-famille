@@ -44,7 +44,7 @@ function buildSummary(reponses, count) {
     return `${count} ressource${count > 1 ? "s" : ""} utile${count > 1 ? "s" : ""} a été priorisée${count > 1 ? "es" : "e"} pour une aide plus rapide. Commencez par les premières fiches.`;
   }
 
-  return `${count} ressource${count > 1 ? "s" : ""} pourrai${count > 1 ? "ent" : "t"} convenir à votre famille. Vérifiez toujours les conditions officielles avant de faire une demande.`;
+  return `${count} ressource${count > 1 ? "s" : ""} ${count > 1 ? "pourraient être utiles" : "pourrait être utile"} à votre famille. Vérifiez toujours les conditions officielles avant de faire une demande.`;
 }
 
 function renderEmptyState(message = "Aucun résultat pour le moment.") {
