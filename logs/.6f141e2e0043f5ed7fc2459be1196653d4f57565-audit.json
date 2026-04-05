@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/home/rene/chez-nous-en-famille/logs/.6f141e2e0043f5ed7fc2459be1196653d4f57565-audit.json",
+    "files": [
+        {
+            "date": 1775414582263,
+            "name": "/home/rene/chez-nous-en-famille/logs/mcp-puppeteer-2026-04-05.log",
+            "hash": "fd0612743f47290bdafe17dbd6942fb96c1ef2142d9a37a7619c8b0d396b5b3b"
+        }
+    ],
+    "hashType": "sha256"
+}

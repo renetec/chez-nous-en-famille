@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chez Nous en Famille</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Québec seulement</p>
+        <h1>Chez Nous en Famille</h1>
+        <p class="lede">
+          Un outil simple pour aider les familles du Québec à trouver des aides, des crédits et des ressources utiles.
+        </p>
+        <ul class="hero-points">
+          <li>Questions courtes</li>
+          <li>Résultats en français simple</li>
+          <li>Liens officiels et documents à préparer</li>
+        </ul>
+      </div>
+      <aside class="hero-card">
+        <p class="card-label">Ce que l'outil fait</p>
+        <p class="card-text">Il repère des programmes et ressources qui pourraient aider votre famille selon votre situation.</p>
+        <p class="card-meta">Dernière mise à jour : <strong>5 avril 2026</strong></p>
+        <p class="card-note">
+          Important : cet outil est informatif seulement. L'admissibilité finale dépend toujours des règles officielles.
+        </p>
+      </aside>
+    </section>
+
+    <section class="app-shell">
+      <form id="questionnaire" class="panel panel-form">
+        <div class="panel-head">
+          <p class="panel-kicker">Questionnaire</p>
+          <h2>Quelques réponses suffisent</h2>
+        </div>
+
+        <label class="field">
+          <span>Habitez-vous au Québec?</span>
+          <select id="residentQuebec" name="residentQuebec" required>
+            <option value="oui">Oui</option>
+            <option value="non">Non</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Combien d'enfants avez-vous?</span>
+          <select id="nbEnfants" name="nbEnfants" required>
+            <option value="0">Aucun pour le moment</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3plus">3 ou plus</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Quel âge a votre plus jeune enfant?</span>
+          <select id="ageJeuneEnfant" name="ageJeuneEnfant" required>
+            <option value="grossesse">Grossesse / bébé à venir</option>
+            <option value="0-4">0 à 4 ans</option>
+            <option value="5-11">5 à 11 ans</option>
+            <option value="12-17">12 à 17 ans</option>
+            <option value="aucun">Aucun enfant</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Êtes-vous enceinte ou en congé parental?</span>
+          <select id="parentalite" name="parentalite" required>
+            <option value="oui">Oui</option>
+            <option value="non">Non</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Quel type d'aide cherchez-vous surtout?</span>
+          <select id="besoin" name="besoin" required>
+            <option value="allocations">Allocations et crédits</option>
+            <option value="garde">Garderie et frais de garde</option>
+            <option value="logement">Logement</option>
+            <option value="budget">Budget et dettes</option>
+            <option value="urgence">Aide urgente</option>
+            <option value="handicap">Enfant avec handicap ou besoins particuliers</option>
+            <option value="parental">Grossesse et congé parental</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Votre revenu familial est-il plutôt faible, moyen ou élevé?</span>
+          <select id="revenu" name="revenu" required>
+            <option value="faible">Faible</option>
+            <option value="moyen">Moyen</option>
+            <option value="eleve">Élevé</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Un enfant a-t-il un handicap ou des besoins particuliers?</span>
+          <select id="besoinsParticuliers" name="besoinsParticuliers" required>
+            <option value="oui">Oui</option>
+            <option value="non">Non</option>
+          </select>
+        </label>
+
+        <label class="field field-check">
+          <input id="urgenceMaintenant" name="urgenceMaintenant" type="checkbox">
+          <span>J'ai besoin d'aide maintenant</span>
+        </label>
+
+        <button class="primary-button" type="submit">Voir les aides possibles</button>
+      </form>
+
+      <section class="panel panel-results">
+        <div class="panel-head">
+          <p class="panel-kicker">Résultats</p>
+          <h2>Ressources suggérées</h2>
+        </div>
+
+        <div id="summary" class="summary">
+          Remplissez le questionnaire pour voir les résultats.
+        </div>
+
+        <div id="warningBox" class="warning-box hidden"></div>
+
+        <div id="results" class="results"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__title">Chez Nous en Famille</p>
+      <p class="site-footer__text">
+        Outil d'information en français pour orienter les familles du Québec vers des aides officielles, crédits et ressources utiles.
+      </p>
+      <p class="site-footer__text">
+        Avis important : cet outil fournit de l'information générale seulement. Il ne remplace pas un organisme public, un service professionnel, ni une vérification officielle de l'admissibilité.
+      </p>
+      <p class="site-footer__meta">Dernière mise à jour du contenu : 5 avril 2026</p>
+    </div>
+  </footer>
+
+  <template id="result-template">
+    <article class="result-card">
+      <div class="result-top">
+        <div>
+          <p class="result-category"></p>
+          <h3 class="result-title"></h3>
+        </div>
+        <span class="result-status"></span>
+      </div>
+      <p class="result-why"></p>
+      <div class="result-block">
+        <p class="result-label">Ce qu'il faut préparer</p>
+        <ul class="result-list result-documents"></ul>
+      </div>
+      <div class="result-block">
+        <p class="result-label">Comment faire la demande</p>
+        <p class="result-apply"></p>
+      </div>
+      <details class="result-details">
+        <summary>Voir les détails</summary>
+        <div class="result-block">
+          <p class="result-label">Conditions principales</p>
+          <ul class="result-list result-conditions"></ul>
+        </div>
+        <div class="result-block">
+          <p class="result-label">Notes importantes</p>
+          <p class="result-notes"></p>
+        </div>
+      </details>
+      <div class="result-footer">
+        <p class="result-verified"></p>
+        <a class="result-link" target="_blank" rel="noreferrer noopener">Lien officiel</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
